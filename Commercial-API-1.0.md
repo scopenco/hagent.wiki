@@ -7,11 +7,11 @@ Questions related to the licensing or purchase of this decision can be discussed
 TABLE OF MODULES
 * [API 1.0](#api_1_0)
     * [Account](#accoumt)
-        * [Create](#create_account)
-        * [Remove](#remove_account)
-        * [Lock](#lock_account)
-        * [Unlock](#unlock_account)
-        * [Change preset](#change_preset_account)
+        * [Create](#create-account)
+        * [Remove](#remove-account)
+        * [Lock](#lock-account)
+        * [Unlock](#unlock-account)
+        * [Change preset](#change-preset-for-account)
     * [Www](#www)
         * [HttpDomain](#httpdomain)
             * [Create](#create_httpdomain)
@@ -25,7 +25,7 @@ TABLE OF MODULES
 
 <h3 id="api_1_0">API 1.0</h3>
 
-<h4 id="create_account">Create account</h4>
+<h4>Create account</h4>
 __Description__: Create virtual account, used for assign resources.  
 __Sample Output__:
 ```json
@@ -36,7 +36,7 @@ GET /api/v1/?module=account&func=create&account=a1000&preset=tarif1
 }
 ```
 
-<h4 id="remove_account">Remove account</h4>
+<h4>Remove account</h4>
 __Description__: Remove account with all assigned resources (domains, databases, etc.).  
 __Sample Output__:
 ```json
@@ -47,7 +47,7 @@ GET /api/v1/?module=account&func=delete&account=a1000
 }
 ```
 
-<h4 id="lock_account">Lock account</h4>
+<h4>Lock account</h4>
 __Description__: Disable account with all assigned resources (domains, databases, etc.).  
 __Sample Output__:
 ```json
@@ -58,7 +58,7 @@ GET /api/v1/?module=account&func=lock_on&account=a1000
 }
 ```
 
-<h4 id="unlock_account">Unlock account</h4>
+<h4>Unlock account</h4>
 __Description__: Enable account with all assigned resources (domains, databases, etc.).  
 __Sample Output__:
 ```json
@@ -69,7 +69,7 @@ GET /api/v1/?module=account&func=lock_off&account=a1000
 }
 ```
 
-<h4 id="change_preset_account">Change preset for account</h4>
+<h4>Change preset for account</h4>
 __Description__: Change preset(tariff) for account.  
 __Sample Output__:
 ```json

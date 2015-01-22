@@ -134,6 +134,42 @@ GET /api/v1/?module=www&module=www&func=domain_lock_off&domain=domain.com
 }
 ```
 
+<h4>Enable awstats for virtual host</h4>
+__Description__: Activate awstats statistics for virtual host. 
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```json
+GET /api/v1/?module=www&func=domain_stats_on&stats=awstats&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+
+<h4>Enable webalizer for virtual host</h4>
+__Description__: Activate webalizer statistics for virtual host. 
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```json
+GET /api/v1/?module=www&func=domain_stats_on&stats=webalizer&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+
+<h4>Disable web stats for virtual host</h4>
+__Description__: Disable web statistics (awstats/webalizer) for virtual host. 
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```json
+GET /api/v1/?module=www&func=domain_stats_off&domain=host1.dev.mchost.ru
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+
 
 
 

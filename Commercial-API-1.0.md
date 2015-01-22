@@ -20,7 +20,7 @@ TABLE OF MODULES
             * [Unlock](#unlock_httpdomain)
             * [Activate Awstats](#awstats_httpdomain)
             * [Activate Webalizer](#webalizer_httpdomain)
-
+    * [ERROR RESPONSES](#www)
 
 
 <h3 id="api_1_0">API 1.0</h3>
@@ -80,3 +80,12 @@ GET /api/v1/?module=account&func=preset&account=a1000&preset=tarif2
 }
 ```
 
+<h4>ERROR RESPONSES</h4>
+In case of an error, HAgent will return an error response in JSON format. The response contains status code and error message.  
+For example, a badly formatted API call would return response below:
+```json
+{
+    "status": "err",
+    "status_msg": "uri has wrong format"
+}
+```

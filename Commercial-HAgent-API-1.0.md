@@ -6,20 +6,21 @@ Questions related to the licensing or purchase of this decision can be discussed
 
 TABLE OF MODULES
 * [API 1.0](#api_1_0)
-    * [Account](#accoumt)
-        * [Create](#create-account)
-        * [Remove](#remove-account)
-        * [Lock](#lock-account)
-        * [Unlock](#unlock-account)
-        * [Change preset](#change-preset-for-account)
-    * [Www](#www)
-        * [HttpDomain](#httpdomain)
-            * [Create](#create_httpdomain)
-            * [Remove](#remove_httpdomain)
-            * [Lock](#lock_httpdomain)
-            * [Unlock](#unlock_httpdomain)
-            * [Activate Awstats](#awstats_httpdomain)
-            * [Activate Webalizer](#webalizer_httpdomain)
+    * [MODULES](#modules)
+        * [ACCOUNT](#accoumt)
+            * [Create Account](#create-account)
+            * [Remove Account](#remove-account)
+            * [Lock Account](#lock-account)
+            * [Unlock Account](#unlock-account)
+            * [Change Account Preset](#change-preset-for-account)
+        * [WWW](#www)
+            * [HttpDomain](#httpdomain)
+                * [Create](#create_httpdomain)
+                * [Remove](#remove_httpdomain)
+                * [Lock](#lock_httpdomain)
+                * [Unlock](#unlock_httpdomain)
+                * [Activate Awstats](#awstats_httpdomain)
+                * [Activate Webalizer](#webalizer_httpdomain)
     * [ERROR RESPONSES](#error-responses)
 
 
@@ -79,6 +80,35 @@ GET /api/v1/?module=account&func=preset&account=a1000&preset=tarif2
     "status_msg": "Account a1000 modified"
 }
 ```
+
+<h4>Create http virtual host</h4>
+__Description__: Create http virtual host and assign to account.  
+__Notes__: Support disable restart httpd for multiple creation (&restart=0). It's possible to set PHP version (&fcgi=php53) and php.ini (&fcgiconf=/tmp/tetmpXXXXXX)
+__Sample Output__:
+```json
+GET /api/v1/?module=www&func=domain_add&account=a1000&login=a1000_1&passwd=test&domain=test.domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain test.domain.com created"
+}
+```
+
+<h4>Remove http virtual host</h4>
+__Description__: Remove http virtual host with assigned resources (subdomains, aliases).  
+__Notes__: Support disable restart httpd for multiple removing (&restart=0).  
+__Sample Output__:
+```json
+GET /api/v1/?module=www&func=domain_del&domain=host1.dev.mchost.ru
+{
+    "status": "ok",
+    "status_msg": "Domain test.domain.com created"
+}
+```
+
+
+
+
+
 
 <h4>ERROR RESPONSES</h4>
 In case of an error, HAgent will return an error response in JSON format. The response contains status code and error message.  

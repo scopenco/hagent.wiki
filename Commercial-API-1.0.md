@@ -11,6 +11,7 @@ TABLE OF MODULES
         * [Remove](#remove_account)
         * [Lock](#lock_account)
         * [Unlock](#unlock_account)
+        * [Change preset](#change_preset_account)
     * [Www](#www)
         * [HttpDomain](#httpdomain)
             * [Create](#create_httpdomain)
@@ -57,7 +58,7 @@ GET /api/v1/?module=account&func=lock_on&account=a1000
 }
 ```
 
-<h4 id="lock_account">Unlock account</h4>
+<h4 id="unlock_account">Unlock account</h4>
 __Description__: Enable account with all assigned resources (domains, databases, etc.).  
 __Sample Output__:
 ```json

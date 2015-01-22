@@ -1,0 +1,44 @@
+<h3 id="contents">Commercial HAgent REST API Resources</h3>
+====
+
+The sections below provide a comprehensive listing of the REST resources exposed by Commercial version of HAgent. 
+Questions related to the licensing or purchase of this decision can be discussed by email <andrey@scopenco.net>
+
+TABLE OF MODULES
+* [API 1.0](#api_1_0)
+    * [Account](#accoumt)
+        * [Create](#create_account)
+        * [Remove](#remove_account)
+        * [Lock](#lock_account)
+        * [Unlock](#unlock_account)
+    * [Www](#www)
+        * [HttpDomain](#httpdomain)
+            * [Create](#create_httpdomain)
+            * [Remove](#remove_httpdomain)
+            * [Lock](#lock_httpdomain)
+            * [Unlock](#unlock_httpdomain)
+            * [Activate Awstats](#awstats_httpdomain)
+            * [Activate Webalizer](#webalizer_httpdomain)
+
+
+
+<h3 id="api_1_0">API 1.0</h3>
+
+<h4 id="create_account">Create account</h4>
+```json
+GET /api/v1/?module=account&func=create&account=a1000&preset=tarif1
+{
+    "status": "ok",
+    "status_msg": "Account a1000 created"
+}
+```
+
+<h4 id="remove_account">Remove account</h4>
+Remove account with all assigned resources (domains, databases, etc.)
+```json
+GET /api/v1/?module=account&func=delete&account=a1000
+{
+    "status": "ok",
+    "status_msg": "Account a1000 removed"
+}
+```

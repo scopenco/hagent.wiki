@@ -88,7 +88,7 @@ GET /api/v1/?module=account&func=preset&account=a1000&preset=tarif2
 
 <h4>Create http virtual host</h4>
 __Description__: Create http virtual host and assign to account.  
-__Notes__: Support disable restart httpd for multiple creation (&restart=0). It's possible to set PHP version (&fcgi=php53) and php.ini (&fcgiconf=/tmp/tetmpXXXXXX)
+__Notes__: Support disable restart httpd for multiple creation (&restart=0). It's possible to set PHP version (&fcgi=php53) and php.ini (&fcgiconf=/tmp/tetmpXXXXXX)  
 __Sample Output__:
 ```json
 GET /api/v1/?module=www&func=domain_add&account=a1000&login=a1000_1&passwd=test&domain=domain.com

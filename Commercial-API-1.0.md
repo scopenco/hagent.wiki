@@ -20,7 +20,7 @@ TABLE OF MODULES
             * [Unlock](#unlock_httpdomain)
             * [Activate Awstats](#awstats_httpdomain)
             * [Activate Webalizer](#webalizer_httpdomain)
-    * [ERROR RESPONSES](#www)
+    * [ERROR RESPONSES](#error-responses)
 
 
 <h3 id="api_1_0">API 1.0</h3>

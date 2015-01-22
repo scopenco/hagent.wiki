@@ -91,10 +91,10 @@ __Description__: Create http virtual host and assign to account.
 __Notes__: Support disable restart httpd for multiple creation (&restart=0). It's possible to set PHP version (&fcgi=php53) and php.ini (&fcgiconf=/tmp/tetmpXXXXXX)
 __Sample Output__:
 ```json
-GET /api/v1/?module=www&func=domain_add&account=a1000&login=a1000_1&passwd=test&domain=test.domain.com
+GET /api/v1/?module=www&func=domain_add&account=a1000&login=a1000_1&passwd=test&domain=domain.com
 {
     "status": "ok",
-    "status_msg": "Domain test.domain.com created"
+    "status_msg": "Domain domain.com created"
 }
 ```
 
@@ -103,10 +103,34 @@ __Description__: Remove http virtual host with assigned resources (subdomains, a
 __Notes__: Support disable restart httpd for multiple removing (&restart=0).  
 __Sample Output__:
 ```json
-GET /api/v1/?module=www&func=domain_del&domain=host1.dev.mchost.ru
+GET /api/v1/?module=www&func=domain_del&domain=domain.com
 {
     "status": "ok",
-    "status_msg": "Domain host1.dev.mchost.ru removed"
+    "status_msg": "Domain domain.com removed"
+}
+```
+
+<h4>Lock http virtual host</h4>
+__Description__: Disable http virtual host with assigned resources (subdomains, aliases).  
+__Notes__: Support disable restart httpd for multiple locking (&restart=0).  
+__Sample Output__:
+```json
+GET /api/v1/?module=www&func=domain_lock_on&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+
+<h4>Unlock http virtual host</h4>
+__Description__: Enable http virtual host with assigned resources (subdomains, aliases).  
+__Notes__: Support disable restart httpd for multiple unlocking (&restart=0).  
+__Sample Output__:
+```json
+GET /api/v1/?module=www&module=www&func=domain_lock_off&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
 }
 ```
 

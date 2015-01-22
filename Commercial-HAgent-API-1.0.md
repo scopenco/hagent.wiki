@@ -24,8 +24,11 @@ TABLE OF MODULES
     * [ERROR RESPONSES](#error-responses)
 
 
-<h3 id="api_1_0">API 1.0</h3>
+<h1>API 1.0</h1>
 
+<h2>MODULES</h2>
+
+<h3>ACCOUNT</h3>
 <h4>Create account</h4>
 __Description__: Create virtual account, used for assign resources.  
 __Sample Output__:
@@ -81,6 +84,8 @@ GET /api/v1/?module=account&func=preset&account=a1000&preset=tarif2
 }
 ```
 
+<h3>WWW</h3>
+
 <h4>Create http virtual host</h4>
 __Description__: Create http virtual host and assign to account.  
 __Notes__: Support disable restart httpd for multiple creation (&restart=0). It's possible to set PHP version (&fcgi=php53) and php.ini (&fcgiconf=/tmp/tetmpXXXXXX)
@@ -101,7 +106,7 @@ __Sample Output__:
 GET /api/v1/?module=www&func=domain_del&domain=host1.dev.mchost.ru
 {
     "status": "ok",
-    "status_msg": "Domain test.domain.com created"
+    "status_msg": "Domain host1.dev.mchost.ru removed"
 }
 ```
 
@@ -110,7 +115,7 @@ GET /api/v1/?module=www&func=domain_del&domain=host1.dev.mchost.ru
 
 
 
-<h4>ERROR RESPONSES</h4>
+<h2>ERROR RESPONSES</h2>
 In case of an error, HAgent will return an error response in JSON format. The response contains status code and error message.  
 For example, a badly formatted API call would return response below:
 ```json

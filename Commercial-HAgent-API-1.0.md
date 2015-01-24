@@ -1,9 +1,9 @@
-#Commercial HAgent REST API 1.0
-The sections below provide a comprehensive listing of the REST resources exposed by Commercial version of HAgent.  
+#Commercial HAgent API 1.0
+The sections below provide a comprehensive listing of the REST/CLI resources exposed by Commercial version of HAgent.  
 Questions related to the licensing or purchase of this decision can be discussed by email <andrey@scopenco.net>
 
 [TOC]
-##ACCOUNT
+##ACCOUNT (REST/CLI)
 ###Create account
 __Description__: Create virtual account, used for assign resources.  
 __Sample Output__:
@@ -59,7 +59,7 @@ GET /api/v1/?module=account&func=preset&account=a1000&preset=tarif2
     "status_msg": "Account a1000 modified"
 }
 ```
-##WWW
+##WWW (REST/CLI)
 ###Create http virtual host
 __Description__: Create http virtual host and assign to account.  
 __Notes__: Support disable restart httpd for multiple creation (&restart=0). It's possible to set PHP version (&fcgi=php53)  
@@ -144,6 +144,423 @@ GET /api/v1/?module=www&func=domain_stats_off&domain=domain.com
     "status_msg": "Domain domain.com modified"
 }
 ```
+###Activate php fastcgi for virtual host
+__Description__: Activate PHP FastCGI for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0). Supported PHP versions 5.2 5.3 5.4 5.5.
+__Sample Output__:
+```bash
+# Activate PHP FastCGI 5.5 for virtual host domain.com
+GET /api/v1/?module=www&func=domain_fcgi_on&fcgi=php55&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Disable php fastcgi for virtual host
+__Description__: Disable PHP FastCGI for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Disable PHP for virtual host domain.com
+GET /api/v1/?module=www&func=domain_fcgi_on&fcgi=php52&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Activate custom nginx config for virtual host
+__Description__: Activate custom nginx config for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Activate custom nginx config for virtual host domain.com
+GET /api/v1/?module=www&func=domain_nginx_custom_on&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Disable custom nginx config for virtual host
+__Description__: Disable custom nginx config for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Disable custom nginx config and enable common config for virtual host domain.com
+GET /api/v1/?module=www&func=domain_nginx_custom_off&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Change ftp password for virtual host
+__Description__: Change ftp password for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Change ftp password for virtual host domain.com to 'test2'
+GET /api/v1/?module=www&func=domain_passwd&passwd=test2&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Activate SSL for virtual host
+__Description__: Activate SSL for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Activate ssl cert pair 'default' for virtual host domain.com
+GET /api/v1/?module=www&func=domain_ssl_on&ssl=default&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Disable SSL for virtual host
+__Description__: Disable SSL for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Disable SSL for virtual host domain.com
+GET /api/v1/?module=www&func=domain_ssl_off&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Activate dedicated IP address for virtual host
+__Description__: Activate dedicated IP address for virtual host. IP address should be assigned to account before activation for virtual host.   
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Activate ip address 192.168.1.4 for virtual host domain.com
+GET /api/v1/?module=www&func=domain_ip_on&ip=192.168.1.4&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Disable dedicated IP address for virtual host
+__Description__: Disable dedicated IP address for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Disable dedicated ip address for virtual host domain.com
+GET /api/v1/?module=www&func=domain_ip_off&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "Domain domain.com modified"
+}
+```
+###Create www alias for virtual host
+__Description__: Create www alias for virtual host. Realised as adding ServerAlias for Apache and server_name for Nginx.   
+__Sample Output__:
+```bash
+# Create www alias alias1.domain.com for virtual host domain.com
+GET /api/v1/?module=www&func=domain_alias_add&alias=alias1.domain.com&domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "DomainAlias alias1.domain.com created."
+}
+```
+###Remove www alias for virtual host
+__Description__: Remove www alias for virtual host.  
+__Sample Output__:
+```bash
+# Remove www alias alias1.domain.com
+GET /api/v1/?module=www&func=domain_alias_del&alias=alias1.domain.com
+{
+    "status": "ok",
+    "status_msg": "DomainAlias alias1.domain.com removed."
+}
+```
+###Create subdomain
+__Description__: Create subdomain for virtual host. Subdomains are located in directory 'subdomain' in home dir of virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Create subdomain for virtual host domain.com
+GET /api/v1/?module=www&func=subdomain_add&domain=domain.com&subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "SubDomain sub1.domain.com created"
+}
+```
+###Remove subdomain
+__Description__: Remove subdomain for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Remove subdomain sub1.domain.com
+GET /api/v1/?module=www&func=subdomain_del&subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "SubDomain sub1.domain.com removed"
+}
+```
+###Lock subdomain
+__Description__: Lock subdomain for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Lock subdomain sub1.domain.com
+GET /api/v1/?module=www&func=subdomain_lock_on&subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "SubDomain dom1.host1.dev.mchost.ru modified"
+}
+```
+###Unlock subdomain
+__Description__: Unlock subdomain for virtual host.  
+__Notes__: Support disable restart httpd for multiple tasks (&restart=0).  
+__Sample Output__:
+```bash
+# Unlock subdomain sub1.domain.com
+GET /api/v1/?module=www&func=subdomain_lock_off&subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "SubDomain sub1.domain.com modified"
+}
+```
+###Activate ftp for subdomain
+__Description__: This fuction allow to create dedicated ftp account for subdomain. By default subdomain has the same ftp account like virtual host.  
+__Sample Output__:
+```bash
+# Activate ftp account 'a1001' with password 'test' for subdomain sub1.domain.com
+GET /api/v1/?module=www&func=subdomain_login_on&passwd=test&login=a1001&subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "SubDomain sub1.domain.com modified"
+}
+```
+###Disable ftp for subdomain
+__Description__: Disable dedicated ftp account for subdomain.  
+__Sample Output__:
+```bash
+# Remove ftp account for subdomain sub1.domain.com
+GET /api/v1/?module=www&func=subdomain_login_off&subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "SubDomain sub1.domain.com modified"
+}
+```
+###Change ftp password for subdomain
+__Description__: Change ftp password for subdomain.  
+__Sample Output__:
+```bash
+# Change ftp password for subdomain sub1.domain.com to 'test2'
+GET /api/v1/?module=www&func=subdomain_passwd&passwd=test2&subdomain=sub1.domain.com 
+{
+    "status": "ok",
+    "status_msg": "SubDomain sub1.domain.com modified"
+}
+```
+## WWW (CLI)
+Next maintenance fuctions working only for CLI hagent.
+###Activate web accoess to http logs for virtual host
+__Description__: Activate web accoess to http logs for virtual host. Account can access to apache/nginx logs by http base auth.   
+__Sample Output__:
+```bash
+# Activate web accoess to http logs for virtual host domain.com
+bash bin/agent module=www func=domain_htpasswd domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "htpasswd for domain domain.com has been created"
+}
+```
+###Activate http log rotation for virtual host
+__Description__: Activate http (apache/nginx) log rotation for virtual host.   
+__Sample Output__:
+```bash
+# Activate http log rotation for virtual host domain.com
+bash bin/agent module=www func=domain_logrotate domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "configured logrotate for domain domain.com"
+}
+```
+###Fix dirs permissions for home dir of virtual host without recursion
+__Description__: Fuction will check dir structure and fix permissions in home dir of virtual host.   
+__Sample Output__:
+```bash
+# Fix dirs permissions for virtual host domain.com
+bash bin/agent module=www func=domain_chmody_rec_off domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "fixed permissions for domain domain.com with recursion off"
+}
+```
+###Fix dirs permissions for home dir of virtual host with recursion
+__Description__: Fuction will check dir structure and fix permissions in home dir of virtual host with recursion (long-time operation).   
+__Sample Output__:
+```bash
+# Fix dir permissions for virtual host domain.com with recursion
+bash bin/agent module=www func=domain_chmody_rec_off domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "fixed permissions for domain domain.com with recursion on"
+}
+```
+###Fix dirs permissions for all virtual hosts without recursion
+__Description__: Fuction will check dir structure and fix permissions in home dirs of all virtual hosts without recursion.   
+__Sample Output__:
+```bash
+bash bin/agent module=www func=domain_chmody_all_rec_off
+{
+    "status": "ok",
+    "status_msg": "fixed permissions for all domains with recursion off"
+}
+```
+###Fix dirs permissions for all virtual hosts with recursion
+__Description__: Fuction will check dir structure and fix permissions in home dirs of all virtual hosts with recursion.   
+__Sample Output__:
+```bash
+bash bin/agent module=www func=domain_chmody_all_rec_on
+{
+    "status": "ok",
+    "status_msg": "fixed permissions for all domains with recursion on"
+}
+```
+###Regenerate http configs for virtual host
+__Description__: Fuction regenerate nginx/apache configs for virtual host.   
+__Notes__: Support disable restart httpd for multiple tasks (restart=0).  
+__Sample Output__:
+```bash
+# Regenerate http configs for virtual host domain.com
+bash bin/agent module=www func=domain_regen_web domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "regenerate httpd conf for domain domain.com complete."
+}
+```
+###Regenerate http configs for all virtual hosts
+__Description__: Fuction regenerate nginx/apache configs for all virtual hosts.   
+__Notes__: Support disable restart httpd for multiple tasks (restart=0) and ignore errros (ignore=1)  
+__Sample Output__:
+```bash
+bash bin/agent module=www func=domain_regen_web_all
+{
+    "status": "ok",
+    "status_msg": "regenerate httpd conf for all domains complete."
+}
+```
+###Fix dir permissions for subdomain without recursion
+__Description__: Fuction will check dir structure and fix permissions in home dirs of subdomain without recursion.   
+__Sample Output__:
+```bash
+# Fix dir permissions for subdomain without recursion
+bash bin/agent module=www func=subdomain_chmody_rec_off subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "fixed permissions for subdomain sub1.domain.com with recursion off"
+}
+```
+###Fix dir permissions for subdomain with recursion
+__Description__: Fuction will check dir structure and fix permissions in home dirs of subdomain with recursion.   
+__Sample Output__:
+```bash
+# Fix dir permissions for subdomain with recursion
+bash bin/agent module=www func=subdomain_chmody_rec_on subdomain=sub1.domain.com
+{
+    "status": "ok",
+    "status_msg": "fixed permissions for subdomain sub1.domain.com with recursion on"
+}
+```
+###Update webstats for virtual host
+__Description__: Update webstats (awstats/webalizer) for virtual host.   
+__Sample Output__:
+```bash
+# Update webstats for virtual host domain.com
+bash bin/agent module=www func=domain_stats_update domain=domain.com
+{
+    "status": "ok",
+    "status_msg": "stats for domain.com has been updated"
+}
+```
+###Update webstats for all virtual hosts
+__Description__: Update webstats (awstats/webalizer) for all virtual hosts.   
+__Sample Output__:
+```bash
+bash bin/agent module=www func=domain_stats_update_all
+{
+    "status": "ok",
+    "status_msg": "stats for domain.com has been updated"
+}
+```
+###Update webstats for all virtual hosts
+__Description__: Update webstats (awstats/webalizer) for all virtual hosts.   
+__Sample Output__:
+```bash
+# Update webstats for all virtual hosts
+bash bin/agent module=www func=domain_stats_update_all
+{
+    "status": "ok",
+    "status_msg": "ok"
+}
+```
+### Restart Apache
+__Description__: Restart web server Apache.   
+__Sample Output__:
+```bash
+bash bin/agent module=www func=restart_apache
+{
+    "status": "ok",
+    "status_msg": "ok"
+}
+```
+### Restart Nginx
+__Description__: Restart web server Nginx.   
+__Sample Output__:
+```bash
+bash bin/agent module=www func=restart_nginx
+{
+    "status": "ok",
+    "status_msg": "ok"
+}
+```
+### Restart Nginx and Apache
+__Description__: Restart both web servers.   
+__Sample Output__:
+```bash
+bash bin/agent module=www func=restart
+{
+    "status": "ok",
+    "status_msg": "ok"
+}
+```
+### Reload Nginx and Apache
+__Description__: Reload both web servers.   
+__Sample Output__:
+```bash
+bash bin/agent module=www func=reload
+{
+    "status": "ok",
+    "status_msg": "ok"
+}
+```
+### Enable disk quota for virtual host
+__Description__: Check and fix disk quota for virtual host.   
+__Sample Output__:
+```bash
+# enable quita for domain.com
+bash bin/agent module=www func=domain_quota_on domain=domain.com
+{
+    "status": "ok"
+}
+```
+### kill account procs assigned to virtual host
+__Description__: Check and kill system account procs.   
+__Sample Output__:
+```bash
+# kill users procs of virtual host domain.com
+bash bin/agent module=www func=domain_kill_proc domain=domain.com
+{
+    "status": "ok"
+}
+```
+
+
+
 
 
 

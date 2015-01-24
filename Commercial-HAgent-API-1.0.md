@@ -558,6 +558,64 @@ bash bin/agent module=www func=domain_kill_proc domain=domain.com
     "status": "ok"
 }
 ```
+##IP (REST/CLI)
+###Add ip address
+__Description__: Add ip address to hagent db. IP must be pre-configured in the server.  
+__Sample Output__:
+```bash
+# Add ip 192.168.1.1
+GET /api/v1/?module=ip&func=create&ip=192.168.1.1
+{
+    "status": "ok",
+    "status_msg": "Ip 192.168.1.1 created."
+}
+```
+###Remove ip address
+__Description__: Remove ip address from hagent db.  
+__Sample Output__:
+```bash
+# Remove ip 192.168.1.1
+GET /api/v1/?module=ip&func=delete&ip=192.168.1.1
+{
+    "status": "ok",
+    "status_msg": "Ip 192.168.1.1 removed."
+}
+```
+###Assign ip address to account
+__Description__: Assign ip address to account.  
+__Sample Output__:
+```bash
+# Assign ip address 192.168.1.1 to account a1000
+GET /api/v1/?module=ip&func=assign&ip=192.168.1.1&account=a1000
+{
+    "status": "ok",
+    "status_msg": "Ip 192.168.1.1 modified."
+}
+```
+###Assign ip address to shared pool
+__Description__: Make ip as shared for accounts.  
+__Sample Output__:
+```bash
+# Make ip 192.168.1.1 as shared
+GET /api/v1/?module=ip&func=assign&ip=192.168.1.1&account=shared
+{
+    "status": "ok",
+    "status_msg": "Ip 192.168.1.1 modified."
+}
+```
+###Unassign ip address for account
+__Description__: Unassign ip address for account. If ip was assigned to any domains in account, all these domains will be reconfigured to shared ip.  
+__Notes__: Support disable restart httpd (&restart=0).  
+__Sample Output__:
+```bash
+# unassign ip 192.168.1.1 from account
+GET /api/v1/?module=ip&func=free&ip=192.168.1.1
+{
+    "status": "ok",
+    "status_msg": "Ip 192.168.1.1 modified."
+}
+```
+##MYSQL (REST/CLI)
 
 
 

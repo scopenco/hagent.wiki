@@ -1,36 +1,10 @@
-<h3 id="contents">Commercial HAgent REST API 1.0</h3>
-====
-
-The sections below provide a comprehensive listing of the REST resources exposed by Commercial version of HAgent. 
+# Commercial HAgent REST API 1.0
+The sections below provide a comprehensive listing of the REST resources exposed by Commercial version of HAgent.  
 Questions related to the licensing or purchase of this decision can be discussed by email <andrey@scopenco.net>
 
-TABLE OF MODULES
-* [API 1.0](#api_1_0)
-    * [MODULES](#modules)
-        * [ACCOUNT](#accoumt)
-            * [Create Account](#create-account)
-            * [Remove Account](#remove-account)
-            * [Lock Account](#lock-account)
-            * [Unlock Account](#unlock-account)
-            * [Change Account Preset](#change-preset-for-account)
-        * [WWW](#www)
-            * [HttpDomain](#httpdomain)
-                * [Create](#create_httpdomain)
-                * [Remove](#remove_httpdomain)
-                * [Lock](#lock_httpdomain)
-                * [Unlock](#unlock_httpdomain)
-                * [Activate Awstats](#awstats_httpdomain)
-                * [Activate Webalizer](#webalizer_httpdomain)
-    * [ERROR RESPONSES](#error-responses)
-
-
-<h1>API 1.0</h1>
-=
-<h2>MODULES</h2>
-=
-<h3>ACCOUNT</h3>
-=
-<h4>Create account</h4>
+[TOC]
+## ACCOUNT
+### Create account
 __Description__: Create virtual account, used for assign resources.  
 __Sample Output__:
 ```json

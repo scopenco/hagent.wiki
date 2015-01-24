@@ -737,10 +737,52 @@ GET /api/v1/?module=mysql&func=migrate_database&db=a1000_1&server=192.168.1.2
     "status_msg": "Migrated database a1000_1 to server 192.168.1.2"
 }
 ```
-
-
-
-
+##CRONTAB (REST/CLI)
+###Create cron job
+__Description__: Create cron job.  
+__Sample Output__:
+```bash
+# create cron job 'a1000_12' (command 'echo 1') for virtual host domain.com,
+# send output to mail@domain.com
+GET /api/v1/?module=crontab&crontab=a1000_12&func=create&domain=domain.com&cmd=echo%201&m=1&h=2&dom=3&mon=4&dow=5&email=mail@domain.com
+{
+    "status": "ok",
+    "status_msg": "Cron a1000_12 created."
+}
+```
+###Remove cron job
+__Description__: Remove cron job.  
+__Sample Output__:
+```bash
+# remove cron job 'a1000_12' for virtual host domain.com
+GET /api/v1/?module=crontab&func=delete&domain=domain.com&crontab=a1000_12
+{
+    "status": "ok",
+    "status_msg": "Cron a1000_12 removed."
+}
+```
+###Lock cron job
+__Description__: Remove cron job, used in virtual host lock operation.  
+__Sample Output__:
+```bash
+# lock cron job a1000_12
+GET /api/v1/?module=crontab&func=lock_on&crontab=a1000_12
+{
+    "status": "ok",
+    "status_msg": "Cron a1000_12 modified."
+}
+```
+###Unlock cron job
+__Description__: Create cron job, used in virtual host unlock operation.  
+__Sample Output__:
+```bash
+# unlock cron job a1000_12
+GET /api/v1/?module=crontab&func=lock_off&crontab=a1000_12
+{
+    "status": "ok",
+    "status_msg": "Cron a1000_12 modified."
+}
+```
 
 
 ##ERROR RESPONSES

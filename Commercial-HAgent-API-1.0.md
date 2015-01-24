@@ -616,9 +616,127 @@ GET /api/v1/?module=ip&func=free&ip=192.168.1.1
 }
 ```
 ##MYSQL (REST/CLI)
-
-
-
+###Create database
+__Description__: Create database.  
+__Sample Output__:
+```bash
+# create database 'a1000_1' with login 'a1000_1' and password 'test'
+GET /api/v1/?module=mysql&func=create&login=a1000_1&passwd=test&db=a1000_1&account=a1000
+{
+    "status": "ok",
+    "status_msg": "MySQLDb a1000_1 created."
+}
+```
+###Remove database
+__Description__: Remove database.  
+__Sample Output__:
+```bash
+# remove database 'a1000_1'
+GET /api/v1/?module=mysql&func=delete&db=a1000_1
+{
+    "status": "ok",
+    "status_msg": "MySQLDb a1000_1 removed."
+}
+```
+###Change password to database
+__Description__: Change password to database.  
+__Sample Output__:
+```bash
+# change password 'newpass' to database 'a1000_1'
+GET /api/v1/?module=mysql&func=passwd&db=a1000_1&passwd=newpass
+{
+    "status": "ok",
+    "status_msg": "MySQLDb a1000_1 modified."
+}
+```
+###Change login to database
+__Description__: Change login to database.  
+__Sample Output__:
+```bash
+# change login 'newlogin' to database 'a1000_1'
+GET /api/v1/?module=mysql&func=login&db=a1000_1&login=newlogin
+{
+    "status": "ok",
+    "status_msg": "MySQLDb a1000_1 modified."
+}
+```
+###Lock access to database
+__Description__: Lock access to database.  
+__Sample Output__:
+```bash
+# lock access to database 'a1000_1'
+GET /api/v1/?module=mysql&func=lock_on&db=a1000_1
+{
+    "status": "ok",
+    "status_msg": "MySQLDb a1000_1 modified."
+}
+```
+###Unlock access to database
+__Description__: Unlock access to database.  
+__Sample Output__:
+```bash
+# unlock access to database 'a1000_1'
+GET /api/v1/?module=mysql&func=lock_off&db=a1000_1
+{
+    "status": "ok",
+    "status_msg": "MySQLDb a1000_1 modified."
+}
+```
+###Return raw database list
+__Description__: Return 'show databases' sql request.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=mysql&func=raw_db_list
+{
+    "status": "ok",
+    "status_msg": "ok",
+    'databases': ['information_schema', 'a1000_1', 'a1000_2', 'mysql', 'performance_schema', 'test']}
+}
+```
+###Return raw user statistics
+__Description__: Return 'show user_statistics' sql request.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=mysql&func=raw_user_stats
+{
+    "status": "ok",
+    "status_msg": "ok",
+     'user_statistics': [['agent', 21, 0, 0, 0, 0, 1177, 0, 422, 74, 0, 24, 6, 4, 34, 0, 0, 0, 0, 0, 0, 0], ['a1000_1', 4, 0, 17, 0, 0, 250, 0, 0, 21, 0, 0, 5, 0, 3, 0, 0, 0, 0, 0, 0, 0]],
+}
+```
+###Return raw user list
+__Description__: Return 'SELECT * FROM mysql.user' sql request.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=mysql&func=raw_user_list
+{
+    "status": "ok",
+    "status_msg": "ok",
+    'users': [('127.0.0.1', 'root', '47685fe570438bcb', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', '', '', '', '', 0L, 0L, 0L, 0L, '', None)]
+}
+```
+###Migrate all databases of account
+__Description__: Migrate all databases assigned to account without removing on source server. Databases on destination server should be created before migration.  
+__Sample Output__:
+```bash
+# migrate all databases of account a1000 to server 192.168.1.2
+GET /api/v1/?module=mysql&func=migrate_account&account=a1000&server=192.168.1.2
+{
+    "status": "ok",
+    "status_msg": "Migrated account a1000 to server 1192.168.1.2"
+}
+```
+###Migrate database
+__Description__: Migrate database without removing on source server. Database on destination server should be created before migration.  
+__Sample Output__:
+```bash
+# migrate database 'a1000_1' to server 192.168.1.2
+GET /api/v1/?module=mysql&func=migrate_database&db=a1000_1&server=192.168.1.2
+{
+    "status": "ok",
+    "status_msg": "Migrated database a1000_1 to server 192.168.1.2"
+}
+```
 
 
 

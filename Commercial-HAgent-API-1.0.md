@@ -783,6 +783,261 @@ GET /api/v1/?module=crontab&func=lock_off&crontab=a1000_12
     "status_msg": "Cron a1000_12 modified."
 }
 ```
+##STATISTICS (REST/CLI)
+###Show disk usage for virtual host
+__Description__: Show disk usage for virtual host.  
+__Sample Output__:
+```bash
+# show disk usage for virtual host domain.com
+GET /api/v1/?module=stats&func=domain_du_get&domain=domain.com
+{
+    "status": "ok",
+    "bytes": 878590200
+}
+```
+###Show disk usage for all virtual hosts
+__Description__: Show disk usage for all virtual hosts.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=stats&func=domain_du_get_all
+{
+    "status": "ok",
+    "shared": {"domain1.com": 278757, "domain2.com": 878468}}
+}
+```
+###Show disk usage for mysql database
+__Description__: Show disk usage for mysql database.  
+__Sample Output__:
+```bash
+# show disk usage for mysql database a1000_2
+GET /api/v1/?module=stats&func=mysql_du_get&db=a1000_2
+{
+    "status": "ok",
+    "bytes": 878590200
+}
+```
+###Show disk usage for all mysql databases
+__Description__: Show disk usage for all mysql databases.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=stats&func=mysql_du_get_all
+{
+    "status": "ok",
+    "mysql": {"testdb": 4161, "a1000_2": 17077, "a10000": 4161}
+}
+```
+###Show disk usage for mail box
+__Description__: Show disk usage for mail box.  
+__Sample Output__:
+```bash
+# show disk usage for mail box user1@domain.com
+GET /api/v1/?module=stats&func=xmail_du_get&email=user1@domain.com
+{
+    "status": "ok",
+    "bytes": 878590200
+}
+```
+###Show disk usage for all mail boxes
+__Description__: Show disk usage for all mail boxes.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=stats&func=xmail_du_get_all
+{
+    "status": "ok",
+    "mail": {"user3@domain11.com": 20595, "user2@domain11.com": 20585}
+}
+```
+###Show disk usage for all resources on server
+__Description__: Show disk usage for all resources (virtual_hosts/databases/mail_boxes) on server.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=stats&func=du_get_all
+{
+    "status": "ok",
+    "shared": {"domain11.com": 2012333},
+    "mail": {"user3@domain11.com": 20595, "user2@domain11.com": 20585},
+    "mysql": {"a12213": 234443}
+}
+```
+###Show traf usage for virtual host
+__Description__: Show traffic usage (input/output) for virtual host.  
+__Sample Output__:
+```bash
+# show traffic usage [input, output] for domain domain.com
+GET /api/v1/?module=stats&func=domain_traf_get&domain=domain.com
+{
+    "status": "ok",
+    "bytes": [4069, 55529]
+}
+```
+###Show traf usage for all virtual hosts
+__Description__: Show traffic usage (input/output) for all virtual hosts.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=stats&func=domain_traf_get_all
+{
+    "status": "ok",
+    "shared": {"domain1.com": [4069, 55529], "domain2.com": [0, 0]}
+}
+```
+###Show number of files for virtual host
+__Description__: Show number of files owned by virtual host.  
+__Sample Output__:
+```bash
+# Show number of files owned by domain.com
+GET /api/v1/?module=stats&func=domain_nofiles_get&domain=domain.com
+{
+    "status": "ok",
+    "nofiles": 5232
+}
+```
+###Show number of files for all virtual hosts
+__Description__: Show number of files owned by virtual hosts.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=stats&func=domain_nofiles_get_all
+{
+    "status": "ok",
+    "nofiles": {"domain1.com": 4012, "domain2.com": 5332}
+}
+```
+###Show LVE stats for all virtual hosts
+__Description__: Show LVE (CloudLinux) stats of virtual hosts. Supported only for CloudLinux installation with CageFS enabled. Limits described in http://docs.cloudlinux.com/index.html?limits.html. Calculation is conducted by since the last time of the get command.   
+__Sample Output__:
+```bash
+GET /api/v1/?module=stats&func=lve_get_all
+{
+    "status": "ok",
+    "lvestats": {
+        "a1000_1": {"EPf": 0, "aCPU": 0, "aNproc": 0, "NprocF": 0, "aEP": 0},
+        "a93496_sc1": {"EPf": 0, "aCPU": 0, "aNproc": 0, "NprocF": 0, "aEP": 0}
+    }
+}
+```
+###Show mysql users CPU utilisation
+__Description__: Show mysql users CPU utilisation. Calculation is conducted by since the last time of the get command.   
+__Sample Output__:
+```bash
+# get users list with utilisation more then 5
+GET /api/v1/?module=stats&func=mysql_cpu_get_all&limit=5
+{
+    "status": "ok",
+    "total_cpu": 4112,
+    "user_cpu_time": {
+        "a30965_admin": 540,
+        "a56263_vostok": 330
+    }
+}
+```
+
+
+
+
+
+##STATISTICS (CLI)
+###Calculate disk usage for virtual host
+__Description__: Calculate disk usage for virtual host.  
+__Sample Output__:
+```bash
+# calculate disk usage for virtual host domain.com
+bash bin/agent module=stats func=domain_du_calc domain=domain.com
+{
+    "status": "ok",
+    "bytes": 239010
+}
+```
+###Calculate disk usage for all virtual hosts
+__Description__: Calculate disk usage for all virtual hosts.  
+__Sample Output__:
+```bash
+bash bin/agent module=stats func=domain_du_calc_all
+{
+    "status": "ok"
+}
+```
+###Calculate disk usage for mysql database
+__Description__: Calculate disk usage for mysql database.  
+__Sample Output__:
+```bash
+# calculate disk usage for mysql database a1000_2
+bash bin/agent module=stats func=mysql_du_calc db=a1000_2
+{
+    "status": "ok",
+    "bytes": 239010
+}
+```
+###Calculate disk usage for all mysql databases
+__Description__: Calculate disk usage for all mysql databases.  
+__Sample Output__:
+```bash
+bash bin/agent module=stats func=mysql_du_calc_all
+{
+    "status": "ok"
+}
+```
+###Calculate disk usage for mail box
+__Description__: Calculate disk usage for mail box.  
+__Sample Output__:
+```bash
+# calculate disk usage for mail box user1@domain.com
+bash bin/agent module=stats func=xmail_du_calc email=user1@domain.com
+{
+    "status": "ok",
+    "bytes": 239010
+}
+```
+###Calculate disk usage for all mail boxes
+__Description__: Calculate disk usage for mail boxes.  
+__Sample Output__:
+```bash
+bash bin/agent module=stats func=xmail_du_calc_all
+{
+    "status": "ok",
+}
+```
+###Calculate traffic usage for virtual host
+__Description__: Calculate traffic usage for virtual host.  
+__Sample Output__:
+```bash
+# calculate traffic usage for virtual host domain.com
+bash bin/agent module=stats func=domain_traf_calc domain=domain.com
+{
+    "status": "ok",
+    "bytes": [271, 1667]
+}
+```
+###Calculate traffic usage for all virtual hosts
+__Description__: Calculate traffic usage for all virtual hosts.  
+__Sample Output__:
+```bash
+bash bin/agent module=stats func=domain_traf_calc_all
+{
+    "status": "ok"
+}
+```
+###Calculate number of files for virtual host
+__Description__: Calculate number of files for virtual host.  
+__Sample Output__:
+```bash
+# calculate number of files for virtual host domain.com
+bash bin/agent module=stats func=domain_nofiles_calc domain=domain.com
+{
+    "status": "ok",
+    "nofiles": 522122
+}
+```
+###Calculate number of files for all virtual hosts
+__Description__: Calculate number of files for all virtual hosts.  
+__Sample Output__:
+```bash
+bash bin/agent module=stats func=domain_nofiles_calc_all
+{
+    "status": "ok"
+}
+```
+
+
+
 
 
 ##ERROR RESPONSES

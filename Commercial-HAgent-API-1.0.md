@@ -1035,6 +1035,189 @@ bash bin/agent module=stats func=domain_nofiles_calc_all
     "status": "ok"
 }
 ```
+##BACKUP (REST/CLI)
+###Show all backups
+__Description__: Show all(web/mysql/mail) backups for server.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=backup&func=get_data
+{
+    "status": "ok",
+    "backup": {
+        "shared": {
+            "domain1.com": ['2013.05.28.14.16', '2013.05.28.14.16'],
+            "domain2.com": ['2013.06.11.13.38', '2013.02.24.17.55']
+        },
+        "mail": {},
+        "mysql": {}
+    }
+}
+```
+###Show virtual host backups
+__Description__: Show virtual host backups for server.  
+__Notes__: To show extend backup information use (&extend=1).  
+__Sample Output__:
+```bash
+# show backup for domain domain.com
+GET /api/v1/?module=backup&func=domain_list&domain=domain.com
+{
+    "status": "ok",
+    "backup": {
+        ["2013.06.11.13.38", "2013.02.24.17.55"]
+    }
+}
+```
+###Show mysql backups
+__Description__: Show mysql backups for server.  
+__Notes__: To show extend backup information use (&extend=1).  
+__Sample Output__:
+```bash
+# show backup for database a1000_2
+GET /api/v1/?module=backup&func=mysql_list&db=a1000_2
+{
+    "status": "ok",
+    "backup": {
+        ["2013.09.11.13.31", "2013.09.24.18.55"]
+    }
+}
+```
+###Show mail backups
+__Description__: Show mail backups for server.  
+__Notes__: To show extend backup information use (&extend=1).  
+__Sample Output__:
+```bash
+# show backup for mail domain domain.com
+GET /api/v1/?module=backup&func=maildomain_list&maildomain=domain.com
+{
+    "status": "ok",
+    "backup": {
+        ["2014.10.13.13.02", "2014.10.13.18.01"]
+    }
+}
+```
+###Restore virtual host backup
+__Description__: Restore virtual host backup.  
+__Notes__: Use key (private=1) to restore files to separate directory private. Use key (&path=mypath) to restore files to directory 'mypath'  
+__Sample Output__:
+```bash
+# restore path 'httpdocs' to directory 'private' from backup for date 2013.06.11,  domain domain1.com
+GET /api/v1/?func=domain_restore&domain=domain1.com&date=2013.06.11.13.38&path=httpdocs&private=1
+{
+    "status": "ok",
+    "status_msg": "restored backup for domain domain1.com at 2013.06.11.13.38"
+ }
+```
+###Restore mysql backup
+__Description__: Restore mysql database backup.  
+__Sample Output__:
+```bash
+# restore database a1000_2 from data 2013.06.23.14.43
+GET /api/v1/?module=backup&func=mysql_restore&db=a1000_2&date=2013.06.23.14.43
+{
+    "status": "ok",
+    "status_msg": "restored backup for database a1000_2 at 2013.06.23.14.43"
+ }
+```
+###Restore mail domain backup
+__Description__: Restore backup for mail domain with all mail boxes.  
+__Sample Output__:
+```bash
+# restore mail domain domain.com from data 2013.06.23.14.43
+GET /api/v1/?module=backup&func=maildomain_restore*maildomain=domain.com&date=2013.06.23.14.16
+{
+    "status": "ok",
+    "status_msg": "restored backup for domain.com at 2013.06.23.14.16"
+ }
+```
+###Restore mail box backup
+__Description__: Restore backup for mail box.  
+__Sample Output__:
+```bash
+# restore mail box user1@domain.com from data 2013.06.23.14.43
+GET /api/v1/?module=backup&func=mailuser_restore&email=user1@domain.com&date=2013.06.23.14.16
+{
+    "status": "ok",
+    "status_msg": "restored backup for user1@domain.com at 2013.06.23.14.16
+ }
+```
+##CLAMAV (REST/CLI)
+###Show virus list for virtual host
+__Description__: Show list of viruses found in files for virtual host.  
+__Sample Output__:
+```bash
+# show list of viruses for domain domain1.com
+GET /api/v1/?module=backup&module=clamav&func=get_domain&domain=domain1.com
+{
+    "status": "ok",
+    "clamscan": {
+        "domain1.com": ["var/www/vhosts/domain1.com/httpdocs/test/w19433511n.php: Trojan.PHP-43 FOUND", "/var/www/vhosts/domain1.com/httpdocs/test/w17558617n.php: Trojan.PHP-43 FOUND" ]
+    }
+}
+```
+###Show virus list for all virtual hosts
+__Description__: Show list of viruses found in files for all virtual hosts.  
+__Sample Output__:
+```bash
+GET /api/v1/?module=backup&module=clamav&func=get_all
+{
+    "status": "ok",
+    "clamscan": {
+        "domain1.com": ["var/www/vhosts/domain1.com/httpdocs/test/w19433511n.php: Trojan.PHP-43 FOUND", "/var/www/vhosts/domain1.com/httpdocs/test/w17558617n.php: Trojan.PHP-43 FOUND" ],
+        "domain2.com": []
+    }
+}
+```
+
+
+
+
+
+
+##CLAMAV (CLI)
+###Check virtual host for viruses
+__Description__: Check virtual host for viruses. ClamAV used for checking.  
+__Sample Output__:
+```bash
+# check domain1.com
+bash bin/agent module=clamav func=scan_domain domain=domain1.com
+{
+    "status": "ok",
+     "clamscan": 3
+}
+```
+###Check all virtual hosts for viruses
+__Description__: Check all virtual hosts for viruses. ClamAV used for checking.  
+__Sample Output__:
+```bash
+bash bin/agent module=clamav func=scan_all
+{
+    "status": "ok"
+}
+```
+
+
+
+
+##BACKUP (CLI)
+###Collect backup stats from local file system
+__Description__: Generate local backup list  /home/backup/backup.json on backup server, used by web/mysql/mail servers for backup list generation.  
+__Sample Output__:
+```bash
+bash bin/agent module=backup func=collect_raw_data
+{
+    "status": "ok"
+}
+```
+###Collect backup stats from backup server
+__Description__: Generate local backup list based on stats from remote backup server.  
+__Sample Output__:
+```bash
+bash bin/agent module=backup func=collect_data
+{
+    "status": "ok"
+}
+```
+
 
 
 

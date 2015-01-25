@@ -4,7 +4,7 @@ Questions related to the licensing or purchase of this decision can be discussed
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
+**Table of HAgent Modules**
 
 - [ACCOUNT (REST/CLI)](#account-restcli)
   - [Create account](#create-account)

@@ -76,6 +76,7 @@ Questions related to the licensing or purchase of this decision can be discussed
   - [Return raw database list](#return-raw-database-list)
   - [Return raw user statistics](#return-raw-user-statistics)
   - [Return raw user list](#return-raw-user-list)
+- [MYSQL (CLI)](#mysql-cli)
   - [Migrate all databases of account](#migrate-all-databases-of-account)
   - [Migrate database](#migrate-database)
 - [CRONTAB (REST/CLI)](#crontab-restcli)
@@ -842,12 +843,13 @@ GET /api/v1/?module=mysql&func=raw_user_list
     'users': [('127.0.0.1', 'root', '47685fe570438bcb', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', 'Y', '', '', '', '', 0L, 0L, 0L, 0L, '', None)]
 }
 ```
+###MYSQL(CLI)
 ###Migrate all databases of account
 __Description__: Migrate all databases assigned to account without removing on source server. Databases on destination server should be created before migration.  
 __Sample Output__:
 ```bash
 # migrate all databases of account a1000 to server 192.168.1.2
-GET /api/v1/?module=mysql&func=migrate_account&account=a1000&server=192.168.1.2
+bash bin/agent module=mysql func=migrate_account account=a1000 server=192.168.1.2
 {
     "status": "ok",
     "status_msg": "Migrated account a1000 to server 1192.168.1.2"
@@ -858,7 +860,7 @@ __Description__: Migrate database without removing on source server. Database on
 __Sample Output__:
 ```bash
 # migrate database 'a1000_1' to server 192.168.1.2
-GET /api/v1/?module=mysql&func=migrate_database&db=a1000_1&server=192.168.1.2
+bash bin/agent module=mysql func=migrate_database db=a1000_1 server=192.168.1.2
 {
     "status": "ok",
     "status_msg": "Migrated database a1000_1 to server 192.168.1.2"

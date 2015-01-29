@@ -2,6 +2,8 @@
 The sections below provide a comprehensive listing of the REST/CLI resources exposed by Commercial version of HAgent.  
 Questions related to the licensing or purchase of this decision can be discussed by email <andrey@scopenco.net>
 
+[toc]
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of HAgent Modules**
@@ -39,7 +41,7 @@ Questions related to the licensing or purchase of this decision can be discussed
   - [Disable ftp for subdomain](#disable-ftp-for-subdomain)
   - [Change ftp password for subdomain](#change-ftp-password-for-subdomain)
 - [WWW (CLI)](#www-cli)
-  - [Activate web accoess to http logs for virtual host](#activate-web-accoess-to-http-logs-for-virtual-host)
+  - [Activate web access to http logs for virtual host](#activate-web-access-to-http-logs-for-virtual-host)
   - [Activate http log rotation for virtual host](#activate-http-log-rotation-for-virtual-host)
   - [Fix dirs permissions for home dir of virtual host without recursion](#fix-dirs-permissions-for-home-dir-of-virtual-host-without-recursion)
   - [Fix dirs permissions for home dir of virtual host with recursion](#fix-dirs-permissions-for-home-dir-of-virtual-host-with-recursion)
@@ -482,11 +484,11 @@ GET /api/v1/?module=www&func=subdomain_passwd&passwd=test2&subdomain=sub1.domain
 ```
 ## WWW (CLI)
 Next maintenance fuctions working only for CLI hagent.
-###Activate web accoess to http logs for virtual host
-__Description__: Activate web accoess to http logs for virtual host. Account can access to apache/nginx logs by http base auth.   
+###Activate web access to http logs for virtual host
+__Description__: Activate web access to http logs for virtual host. Account can access to apache/nginx logs by http base auth.   
 __Sample Output__:
 ```bash
-# Activate web accoess to http logs for virtual host domain.com
+# Activate web access to http logs for virtual host domain.com
 bash bin/agent module=www func=domain_htpasswd domain=domain.com
 {
     "status": "ok",
